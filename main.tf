@@ -16,5 +16,14 @@ resource "aws_ssmquicksetup_configuration_manager" "ssmquicksetup_configuration_
       type_version                             = configuration_definition.value.type_version
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
